@@ -448,7 +448,8 @@ class DerivePerpetualDerivative(PerpetualDerivativePyBase):
         hex_order_id = f"0x{md5.hexdigest()}"
         if order_type is OrderType.MARKET:
             mid_price = self.get_mid_price(trading_pair)
-            price = self.quantize_order_price(trading_pair, mid_price)
+            if mid_price is not None or isinstance(mid_price, Decimal):
+                price = self.quantize_order_price(trading_pair, mid_price)
 
         safe_ensure_future(self._create_order(
             trade_type=TradeType.BUY,
@@ -485,7 +486,8 @@ class DerivePerpetualDerivative(PerpetualDerivativePyBase):
         hex_order_id = f"0x{md5.hexdigest()}"
         if order_type is OrderType.MARKET:
             mid_price = self.get_mid_price(trading_pair)
-            price = self.quantize_order_price(trading_pair, mid_price)
+            if mid_price is not None or isinstance(mid_price, Decimal):
+                price = self.quantize_order_price(trading_pair, mid_price)
 
         safe_ensure_future(self._create_order(
             trade_type=TradeType.SELL,
